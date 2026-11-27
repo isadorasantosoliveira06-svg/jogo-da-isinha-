@@ -1,48 +1,126 @@
-<!doctype html>
-<html lang="pt-BR" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="app">
-      <header class="top">
-        <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
-        </div>
-        <button id="restart" class="btn" type="button">Reiniciar</button>
-      </header>
-
-      <main>
-        <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
-          <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
-        </div>
-
-        <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
-        </div>
-      </main>
-
-      <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
-      </footer>
-    </div>
-
-    <div id="result" class="overlay" hidden>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
-        <h2 id="result-title">Muito bem!</h2>
-        <p id="result-text">Você concluiu o jogo.</p>
-        <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Make sArte - Camarim das Cores</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="camarim">
+    <!-- Cabeçalho com placar e controles -->
+    <header class="topo">
+      <div class="titulo-area">
+        <h1>Make sArte</h1>
+        <span id="contador-rodada" class="badge">Cliente 1 de 6</span>
       </div>
-    </div>
+      <div class="controles">
+        <span id="placar" class="badge pontos">Pontos: 0</span>
+        <button id="btn-tema" class="btn-icone" aria-label="Alternar tema claro ou escuro" title="Mudar tema">🌓</button>
+        <button id="btn-tela-cheia" class="btn-icone" aria-label="Tela cheia" title="Tela cheia">⛶</button>
+      </div>
+    </header>
 
-    <script src="game.js"></script>
-  </body>
+    <!-- Tela Inicial -->
+    <section id="tela-inicio" class="painel ativo">
+      <div class="estrela-decorativa">★ ✦ ★</div>
+      <h2>Bem-vindo ao Camarim das Cores!</h2>
+      <p>Você vai maquiar 6 clientes escolhendo as cores que mais combinam segundo a <strong>Teoria das Cores</strong> de Artes.</p>
+      <ul class="regras-rapidas">
+        <li><strong>Cores Opostas (Complementares):</strong> Ficam frente a frente no círculo cromático e criam destaque.</li>
+        <li><strong>Cores Vizinhas (Análogas):</strong> Ficam lado a lado e criam um visual suave.</li>
+        <li><strong>Temperatura:</strong> Cores quentes (vermelho, laranja, amarelo) ou frias (azul, verde, roxo).</li>
+      </ul>
+      <button id="btn-comecar" class="btn-principal">Abrir Camarim</button>
+    </section>
+
+    <!-- Tela do Jogo -->
+    <section id="tela-jogo" class="painel">
+      <div class="pedido-box">
+        <p id="texto-pedido" class="texto-pedido">Carregando cliente...</p>
+      </div>
+
+      <!-- Espelho do Camarim com luzes -->
+      <div class="espelho-moldura">
+        <div class="luzes-topo">
+          <span class="lampada">★</span>
+          <span class="lampada">★</span>
+          <span class="lampada">★</span>
+          <span class="lampada">★</span>
+          <span class="lampada">★</span>
+        </div>
+
+        <div class="espelho-vidro">
+          <!-- Rosto desenhado com formas puras -->
+          <svg id="rosto-svg" viewBox="0 0 220 240" aria-label="Rosto da cliente no espelho">
+            <!-- Cabelo fundo -->
+            <path d="M45 95 C45 25, 175 25, 175 95 L185 215 L35 215 Z" fill="#3b261d" />
+            <!-- Pescoço e blusa (muda de cor conforme a cliente) -->
+            <rect x="92" y="165" width="36" height="35" rx="8" fill="#f1c29b" />
+            <path id="blusa-cliente" d="M40 240 C45 195, 175 195, 180 240 Z" fill="#4a90e2" />
+            <!-- Base do rosto -->
+            <rect x="65" y="55" width="90" height="120" rx="45" fill="#fbd2b1" />
+            <!-- Franja -->
+            <path d="M62 95 C65 45, 155 45, 158 95 C140 70, 80 70, 62 95 Z" fill="#3b261d" />
+            
+            <!-- Sombras nos olhos (maquiagem) -->
+            <ellipse id="sombra-esq" cx="88" cy="106" rx="14" ry="8" fill="transparent" />
+            <ellipse id="sombra-dir" cx="132" cy="106" rx="14" ry="8" fill="transparent" />
+            
+            <!-- Olhos -->
+            <circle cx="88" cy="108" r="6" fill="#ffffff" />
+            <circle cx="132" cy="108" r="6" fill="#ffffff" />
+            <circle id="iris-esq" cx="88" cy="108" r="3.5" fill="#4b3621" />
+            <circle id="iris-dir" cx="132" cy="108" r="3.5" fill="#4b3621" />
+
+            <!-- Sobrancelhas -->
+            <path d="M77 97 Q88 92 99 97" stroke="#2c1b12" stroke-width="2.5" fill="none" stroke-linecap="round" />
+            <path d="M121 97 Q132 92 143 97" stroke="#2c1b12" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+            <!-- Blush nas bochechas (maquiagem) -->
+            <circle id="blush-esq" cx="78" cy="128" r="10" fill="transparent" opacity="0.65" />
+            <circle id="blush-dir" cx="142" cy="128" r="10" fill="transparent" opacity="0.65" />
+
+            <!-- Nariz -->
+            <path d="M110 112 L107 126 L113 126" stroke="#d99f77" stroke-width="2" fill="none" stroke-linecap="round" />
+
+            <!-- Boca / Batom (maquiagem) -->
+            <path id="batom-cliente" d="M96 146 Q110 141 124 146 Q110 158 96 146 Z" fill="#d97b73" />
+          </svg>
+        </div>
+
+        <div class="luzes-base">
+          <span class="lampada">★</span>
+          <span class="lampada">★</span>
+          <span class="lampada">★</span>
+          <span class="lampada">★</span>
+          <span class="lampada">★</span>
+        </div>
+      </div>
+
+      <!-- Paleta de opções para clicar -->
+      <div class="paleta-area">
+        <p id="instrucao-paleta" class="instrucao-paleta">Escolha a cor ideal:</p>
+        <div id="opcoes-cores" class="opcoes-grid"></div>
+      </div>
+
+      <!-- Resposta curta explicando o porquê -->
+      <div id="caixa-feedback" class="feedback escondido" aria-live="polite">
+        <p id="texto-feedback"></p>
+        <button id="btn-proxima" class="btn-principal">Próxima Cliente</button>
+      </div>
+    </section>
+
+    <!-- Tela Final -->
+    <section id="tela-fim" class="painel">
+      <div class="estrela-decorativa">★ ✦ ★</div>
+      <h2>Desfile Concluído!</h2>
+      <p id="resumo-final" class="resumo-final"></p>
+      <p id="mensagem-final" class="mensagem-final"></p>
+      <button id="btn-reiniciar" class="btn-principal">Jogar Novamente</button>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
 </html>
