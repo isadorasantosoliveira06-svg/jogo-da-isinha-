@@ -83,4 +83,17 @@ const rodadas = [
   },
   {
     pedido: "Cliente 4: Festa no inverno! Ela pediu uma maquiagem usando apenas CORES FRIAS nas pálpebras.",
-    instrucao: "Qual destas
+    instrucao: "Qual destas opções é uma cor fria?",
+    parteRosto: "sombra",
+    corBlusa: "#7e57c2",
+    corOlhos: "#263238",
+    opcoes: [
+      {
+        nome: "Roxo Violeta",
+        corHex: "#8e24aa",
+        correta: true,
+        explicacao: "Isso aí! Roxo, azul e verde formam o grupo das cores frias, que passam sensação de calma e frescor."
+      },
+      {
+        nome: "Amarelo Sol",
+        corHex: "#fdd8
